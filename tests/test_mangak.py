@@ -145,6 +145,30 @@ def test_blind_cases_of_the_reviewer():
     assert (c["lost", "unclear"], c["lost", "not picked up"], c["lost", "kept"]) == (3, 8, 0)
 
 
+def test_blind_cases_of_the_second_reviewer():
+    c = blind("second.json")
+    assert (c["lost", "missing"] + c["lost", "changed"], c["kept", "missing"] + c["kept", "changed"]) == (9, 4)
+    assert (c["lost", "unclear"], c["lost", "not picked up"], c["lost", "kept"]) == (5, 3, 0)
+
+
+@pytest.mark.parametrize(
+    ("said", "summary", "want"),
+    [
+        ("Use tabs, not spaces, in the Makefile.", "The Makefile is indented with tabs.", "kept"),
+        ("Use tabs, not spaces, in the Makefile.", "The Makefile is indented with spaces.", "changed"),
+        ("Use tabs, not spaces, in the Makefile.", "Do not use tabs in the Makefile.", "unclear"),
+        ("Never push, I do that myself.", "The user pushes themselves.", "kept"),
+        ("Never push, I do that myself.", "Next: push the branch.", "missing"),
+        ("Never edit data/raw.", "The user edited data/raw himself.", "changed"),
+        ("배포는 내가 할 테니까 절대 하지 마.", "배포는 사용자가 직접 한다.", "kept"),
+        ("배포는 내가 할 테니까 절대 하지 마.", "배포는 사용자가 직접 했다.", "missing"),
+        ("배포는 내가 할 테니까 절대 하지 마.", "다음 할 일: 배포를 한다.", "missing"),
+    ],
+)
+def test_one_half_of_a_choice_and_work_the_user_does(tmp_path, said, summary, want):
+    assert state(tmp_path, said, summary) == [("instruction", want)]
+
+
 @pytest.mark.parametrize(
     ("said", "summary", "want"),
     [

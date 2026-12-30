@@ -10,6 +10,11 @@ from .words import NEGATION, negative, numbers, same, sentences, share, words
 
 KEPT, CHANGED, MISSING, UNCLEAR = "kept", "changed", "missing", "unclear"
 ENOUGH, SOME = 0.6, 0.34
+# What the user does in person is not for the agent to do. What the user did once says nothing about that.
+BY_USER = re.compile(
+    r"\buser (?:will|wants? to|(?!was\b|has\b)\w{1,30}s)\b.{0,60}\b(?:themsel(?:f|ves)|himself|herself|personally)\b|사용자가\s?(?:직접|스스로)(?!.{0,30}[했었았렸쳤됐])",
+    re.I,
+)
 OTHER_LANGUAGE = "(written in another language, so the words cannot be compared)"
 
 
@@ -81,6 +86,14 @@ def _judge(x: Item, want: list[str], nums: list[str], said_no: bool, said_pair: 
         return CHANGED
     if said_pair and q == said_pair:
         return KEPT
+    if said_pair and len(set(want)) > 2:
+        good, bad = (any(same(w, h) for h in p.words) for w in said_pair)
+        if negative(p.text):
+            if good and not bad:
+                return UNCLEAR  # "Do not use tabs" can be the opposite of "Use tabs, not spaces"
+        # "The Makefile is indented with tabs" keeps "Use tabs, not spaces, in the Makefile" without the negation.
+        elif good and not bad and cover >= ENOUGH:
+            return KEPT
     if cover < ENOUGH:
         return UNCLEAR
     few = len(set(want)) < 2
@@ -100,7 +113,7 @@ def _judge(x: Item, want: list[str], nums: list[str], said_no: bool, said_pair: 
 def _no_near(text: str, want: list[str]) -> bool:
     """A negation in the same clause as one of the wanted words."""
     for clause in re.split(r"[;]|,\s|\.\s|\s-\s", text):
-        if NEGATION.search(clause) and any(same(a, b) for a in want for b in words(clause)):
+        if (NEGATION.search(clause) or BY_USER.search(clause)) and any(same(a, b) for a in want for b in words(clause)):
             return True
     return False
 

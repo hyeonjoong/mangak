@@ -12,10 +12,10 @@ STOP = set(
     "every each there here when until before after without don't dont doesn't didn't won't can't cannot isn't aren't shouldn't mustn't let's ok okay yes "
     "also too very again still going go get use using used make sure keep avoid stop instead rather anything everything something leave alone untouched ahead fine free allowed say said tell "
     "told ask asked "
-    "asking first session rest user "
+    "asking first session rest user myself "
     "이 그 저 것 거 수 좀 더 다 꼭 절대 항상 반드시 앞으로 앞으로는 이제 그냥 말고 대신 마 마세요 말아 말아줘 말 하자 가자 할게 합시다 것 "
     "하지 않 안 못 해 해줘 하고 하면 할 때 때는 써 써줘 쓰지 사용 사용해 사용하지 돼 된다 "
-    "됩니다".split()
+    "됩니다 내 내가 제가 테니 테니까".split()
 )
 PARTICLE = re.compile(r"(?:에서는|에서|으로는|으로|에게|까지|부터|이나|이라|이고|에는|은|는|이|가|을|를|에|의|로|와|과|도|만|야|요)$")
 WORD = re.compile(r"[A-Za-z][A-Za-z0-9'+#]*(?:[._/-][A-Za-z0-9_+#]+)*|(?<![A-Za-z0-9_.~/-])[~./]{0,6}[A-Za-z0-9_.-]{1,80}(?:/[A-Za-z0-9_.*-]{1,80}){1,12}/?|[가-힣]+|\d[\d,.:-]*")

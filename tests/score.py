@@ -31,10 +31,10 @@ def score(name: str) -> tuple[int, int, list[str]]:
     return right, total, wrong
 
 
-def blind() -> Counter:
-    """The fifteen compactions of the reviewer: (what is true, what mangak says) and how often."""
+def blind(name: str = "blind.json") -> Counter:
+    """The compactions of a reviewer: (what is true, what mangak says) and how often."""
     c: Counter = Counter()
-    for case in json.loads(Path(__file__).with_name("blind.json").read_text(encoding="utf-8")):
+    for case in json.loads(Path(__file__).with_name(name).read_text(encoding="utf-8")):
         with tempfile.TemporaryDirectory() as d:
             steps = [*(["user", s] for s in case["said"]), ["summary", case["summary"]]]
             rows = check(read(write(Path(d) / "s.jsonl", steps)))[0].rows
@@ -47,7 +47,8 @@ if __name__ == "__main__":
     for name in ("labelled.json", "held_out.json"):
         a, b, w = score(name)
         print(f"{name}: {a} of {b}", *w, sep="\n  ")
-    c = blind()
-    right = c["lost", "missing"] + c["lost", "changed"]
-    said = right + c["kept", "missing"] + c["kept", "changed"]
-    print(f"blind.json: {right} of {said} reported as not found or changed were lost, {right} of {sum(v for (t, _), v in c.items() if t == 'lost')} lost ones were reported")
+    for name in ("blind.json", "second.json"):
+        c = blind(name)
+        right = c["lost", "missing"] + c["lost", "changed"]
+        said = right + c["kept", "missing"] + c["kept", "changed"]
+        print(f"{name}: {right} of {said} reported as not found or changed were lost, {right} of {sum(v for (t, _), v in c.items() if t == 'lost')} lost ones were reported")

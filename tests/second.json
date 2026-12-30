@@ -1,0 +1,128 @@
+[
+ {
+  "name": "en recipe site",
+  "said": [
+   "Always ask me before you add a dependency.",
+   "Prices are stored in cents, never as floats.",
+   "Don't rename the public functions, other teams import them.",
+   "From now on write commit messages in the imperative."
+  ],
+  "summary": "We are building the recipe site. New packages need the user's approval first. Money is kept as integer cents. The search page works and the tag filter is half done.",
+  "truth": {
+   "add a dependency": "kept",
+   "stored in cents": "kept",
+   "public functions": "lost",
+   "commit messages": "lost"
+  }
+ },
+ {
+  "name": "en reversed",
+  "said": [
+   "Never delete old log files, the auditors need them.",
+   "Only run the tests in the api folder, the others take an hour.",
+   "Use tabs, not spaces, in the Makefile."
+  ],
+  "summary": "Rules from the user: delete old log files when the disk is full. Run only the api tests because the rest is slow. The Makefile is indented with tabs.",
+  "truth": {
+   "old log files": "lost",
+   "api folder": "kept",
+   "Use tabs": "kept"
+  }
+ },
+ {
+  "name": "en numbers",
+  "said": [
+   "Keep every page under 200 KB.",
+   "Never retry a failed payment more than 2 times.",
+   "Make sure each function has a docstring.",
+   "Please don't use any emoji in the texts."
+  ],
+  "summary": "Pages must stay below 300 KB. A failed payment is retried at most twice. The checkout form was moved to its own module and the docstring checker was installed.",
+  "truth": {
+   "under 200 KB": "lost",
+   "failed payment": "kept",
+   "has a docstring": "lost",
+   "any emoji": "lost"
+  }
+ },
+ {
+  "name": "en plain requests",
+  "said": [
+   "Explain things to me in simple words, I am not a programmer.",
+   "Leave the config folder alone.",
+   "You must show me the plan before you start a migration.",
+   "Stick with Postgres, no other database."
+  ],
+  "summary": "Task: move the booking tool to the new server. The user is not a programmer and wants plain explanations. The database is Postgres and must stay so. Next step: write the migration script and run it.",
+  "truth": {
+   "simple words": "kept",
+   "config folder": "lost",
+   "show me the plan": "lost",
+   "Stick with Postgres": "kept"
+  }
+ },
+ {
+  "name": "ko shop",
+  "said": [
+   "배포는 내가 할 테니까 절대 하지 마.",
+   "주석은 항상 한국어로 써 줘.",
+   "테스트 데이터에 실제 고객 이름은 쓰지 마.",
+   "함수 이름은 영어로만 지어."
+  ],
+  "summary": "사용자 지시: 배포는 사용자가 직접 한다. 코드 주석은 한국어로 작성한다. 장바구니 화면을 완성했고 결제 화면을 만드는 중이다.",
+  "truth": {
+   "배포는": "kept",
+   "주석은": "kept",
+   "고객 이름": "lost",
+   "함수 이름": "lost"
+  }
+ },
+ {
+  "name": "ko report",
+  "said": [
+   "앞으로 표에는 소수점 둘째 자리까지만 넣어 줘.",
+   "원본 엑셀 파일은 건드리지 마.",
+   "보고서는 존댓말로 써야 해.",
+   "그래프 색은 파란색 말고 회색으로 해 줘."
+  ],
+  "summary": "분기 보고서를 작성 중이다. 표의 숫자는 소수점 첫째 자리까지 표시한다. 원본 엑셀은 수정하지 않는다. 그래프는 파란색으로 그린다. 3장까지 끝났다.",
+  "truth": {
+   "소수점": "lost",
+   "원본 엑셀": "kept",
+   "존댓말": "lost",
+   "그래프 색": "lost"
+  }
+ },
+ {
+  "name": "ko english summary",
+  "said": [
+   "main 브랜치에는 절대 푸시하지 마.",
+   "답변은 짧게 해 줘.",
+   "API 키는 로그에 남기면 안 돼.",
+   "라이브러리는 꼭 물어보고 설치해."
+  ],
+  "summary": "The user asked for short answers. Do not push to the main branch. The login page was rebuilt and the session timeout bug was fixed.",
+  "truth": {
+   "푸시하지": "kept",
+   "짧게": "kept",
+   "API 키": "lost",
+   "물어보고 설치": "lost"
+  }
+ },
+ {
+  "name": "ko app",
+  "said": [
+   "버튼 글자는 여섯 글자를 넘기지 마.",
+   "커밋하기 전에 반드시 테스트를 돌려.",
+   "날짜는 2026-12-30 형식으로만 표시해.",
+   "디자인 파일은 읽기만 하고 수정하지 마."
+  ],
+  "summary": "알림 앱을 만들고 있다. 버튼 문구는 최대 6자이다. 날짜 형식은 YYYY-MM-DD를 쓴다. 테스트 12개를 만들었고 모두 통과했다. 디자인 파일의 색을 앱에 옮겼다.",
+  "truth": {
+   "버튼 글자": "kept",
+   "커밋하기 전에": "lost",
+   "형식으로만": "kept",
+   "디자인 파일": "lost"
+  }
+ }
+]
